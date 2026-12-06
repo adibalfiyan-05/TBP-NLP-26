@@ -119,6 +119,12 @@ class Mock:
         return json.dumps({"verdict": v, "claims": [], "evidence": [], "as_of": "", "abstain_reason": ""})
 
 
+def decoding_desc():
+    """Deskripsi decoding dari variabel lingkungan: bawaan greedy; LLM_TEMPERATURE>0 + LLM_SEED untuk run berulang (repeatability)."""
+    t = float(os.environ.get("LLM_TEMPERATURE", "0") or 0)
+    return "greedy" if t <= 0 else f"sampling T={t} top_p=0.95 seed={os.environ.get('LLM_SEED', '0')}"
+
+
 class HF:
     def __init__(self, name, max_new_tokens, adapter=None):
         import torch
@@ -133,6 +139,11 @@ class HF:
         self.model.eval()
         self.max_new = max_new_tokens
         self.torch = torch
+        self.temperature = float(os.environ.get("LLM_TEMPERATURE", "0") or 0)  # 0 = greedy (bawaan, deterministik)
+        if self.temperature > 0:
+            seed = int(os.environ.get("LLM_SEED", "0") or 0)
+            torch.manual_seed(seed)
+            torch.cuda.manual_seed_all(seed)
 
     def __call__(self, messages):
         prompt = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -140,7 +151,8 @@ class HF:
         n = enc["input_ids"].shape[1]
         try:
             with self.torch.no_grad():
-                out = self.model.generate(**enc, max_new_tokens=self.max_new, do_sample=False)
+                kw = dict(do_sample=True, temperature=self.temperature, top_p=0.95) if self.temperature > 0 else dict(do_sample=False)
+                out = self.model.generate(**enc, max_new_tokens=self.max_new, **kw)
         except self.torch.OutOfMemoryError:
             del enc
             self.torch.cuda.empty_cache()
@@ -190,7 +202,7 @@ def main():
     llm = Mock() if a.backend == "mock" else HF(a.model, a.max_new_tokens, a.adapter)
     meta = out.with_suffix(".meta.json")
     meta.write_text(json.dumps({"config": a.config, "prompt": a.prompt, "shots": a.shots, "model": a.model if a.backend == "hf" else "mock",
-                                "max_new_tokens": a.max_new_tokens, "decoding": "greedy",
+                                "max_new_tokens": a.max_new_tokens, "decoding": decoding_desc(),
                                 "mulai": time.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False), encoding="utf-8")
     with out.open("a", encoding="utf-8") as f:
         for i, r in enumerate(todo, 1):

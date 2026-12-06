@@ -146,7 +146,7 @@ def main():
     print(f"{len(recs)} query, {len(done)} selesai, {len(todo)} dikerjakan ({a.config}, mode {a.mode}, {a.backend})")
     llm = verify.Mock() if a.backend == "mock" else verify.HF(a.model, a.max_new_tokens, a.adapter)
     out.with_suffix(".meta.json").write_text(json.dumps({"config": a.config, "mode": a.mode, "prompt": "v1", "shots": 0, "model": a.model,
-        "adapter": a.adapter, "decoding": "greedy", "K": K, "suff_thr": SUFF_THR, "abstain_thr": a.abstain_thr,
+        "adapter": a.adapter, "decoding": verify.decoding_desc(), "K": K, "suff_thr": SUFF_THR, "abstain_thr": a.abstain_thr,
         "mulai": time.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False), encoding="utf-8")
     t0 = time.time()
     with out.open("a", encoding="utf-8") as f:
