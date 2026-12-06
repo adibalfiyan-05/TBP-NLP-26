@@ -1,0 +1,1 @@
+{"config": "b4fixed", "mode": "fixed", "prompt": "v1", "shots": 0, "model": "Qwen/Qwen2.5-7B-Instruct", "adapter": null, "decoding": "greedy", "K": 3, "suff_thr": 0.6, "abstain_thr": 0.0, "mulai": "2026-11-30 02:17:06"}

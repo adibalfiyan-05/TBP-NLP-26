@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+logs/
+data/
+models/
+*.pdf
+.venv/
+runs/cache_*.jsonl

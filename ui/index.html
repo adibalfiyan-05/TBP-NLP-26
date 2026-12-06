@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verifikator Klaim Emiten</title>
+<style>
+:root{--bg:#f7f6f2;--fg:#1d1d1b;--mut:#6b6a63;--card:#fff;--line:#e2e0d8;--ok:#1a7f4b;--no:#b3261e;--na:#8a6d00}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eeede8;--mut:#9b9a92;--card:#201f1d;--line:#34332f;--ok:#4cc38a;--no:#ff7b72;--na:#e3b341}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.4rem;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 20px}
+textarea,input{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+textarea{min-height:90px}label{display:block;margin:12px 0 4px;color:var(--mut);font-size:.9rem}
+button{margin-top:14px;padding:10px 18px;border:0;border-radius:8px;background:var(--fg);color:var(--bg);font:inherit;cursor:pointer}
+.chips button{background:transparent;color:var(--fg);border:1px solid var(--line);margin:0 6px 6px 0;padding:6px 10px;font-size:.85rem}
+#out{margin-top:22px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.v{font-size:1.25rem;font-weight:700}.SUPPORTED{color:var(--ok)}.REFUTED{color:var(--no)}.NOT_ENOUGH_EVIDENCE{color:var(--na)}
+.bukti{margin-top:10px;padding:8px 10px;border-left:3px solid var(--line);color:var(--mut);font-size:.9rem}
+details{margin-top:12px;color:var(--mut)}pre{white-space:pre-wrap;font-size:.8rem}
+</style></head><body><main>
+<h1>Verifikator Klaim Kinerja Emiten</h1>
+<p class="s">Memeriksa klaim kinerja keuangan bank dan tambang terhadap laporan keuangan, pada tanggal acuan tertentu.</p>
+<div class="chips" id="contoh"></div>
+<label for="k">Klaim</label><textarea id="k" placeholder="Contoh: Laba bersih BCA tahun 2024 sebesar Rp54.836.305 juta."></textarea>
+<label for="t">Tanggal acuan</label><input id="t" type="date">
+<button id="go">Verifikasi</button>
+<div id="out" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);$("t").valueAsDate=new Date();
+fetch("/api/contoh").then(r=>r.json()).then(c=>c.forEach(x=>{const b=document.createElement("button");b.textContent=x.klaim.slice(0,48)+"…";b.onclick=()=>{$("k").value=x.klaim;$("t").value=x.tanggal_acuan};$("contoh").appendChild(b)})).catch(()=>{});
+$("go").onclick=async()=>{const o=$("out");o.innerHTML="<p>Memeriksa…</p>";
+try{const r=await fetch("/api/verifikasi",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({klaim:$("k").value,tanggal_acuan:$("t").value})});
+const d=await r.json();const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+o.innerHTML=`<div class="card"><div class="v ${d.verdict}">${d.verdict.replaceAll("_"," ")}</div><p>${esc(d.alasan)}</p>`+
+(d.bukti||[]).map(b=>`<div class="bukti">${esc(b.file)} · hal. ${esc(b.halaman)}<br>${esc(b.kutipan)}</div>`).join("")+
+`<details><summary>Jejak (${d.latensi_ms} ms, sumber: ${esc(d.sumber)})</summary><pre id="tr"></pre></details></div>`;
+if(d.degradasi)o.insertAdjacentHTML("beforeend",`<p class="s">Mode degradasi: ${esc(d.degradasi)}</p>`);
+fetch("/api/trace/"+d.id).then(r=>r.json()).then(t=>{$("tr").textContent=JSON.stringify(t,null,1)})}
+catch(e){o.innerHTML="<p>Tidak dapat menghubungi server.</p>"}};
+</script></main></body></html>

@@ -1,0 +1,42 @@
+﻿query_id,entity_id,klaim,as_of,verdict_audit,halaman_audit,catatan_audit
+B-001,E01,"Laba bersih BCA tahun 2024 yang diatribusikan ke pemilik entitas induk adalah Rp54,8 triliun.",2025-03-31,SUPPORTED,11,"Laba diatribusikan ke pemilik induk 54.836.305 juta = Rp54,84T, cocok dengan Rp54,8T"
+B-013,E02,Laba bersih BRI yang diatribusikan ke pemilik entitas induk pada 2024 naik kurang dari 1% dibanding 2023.,2025-03-31,SUPPORTED,20,"Pemilik induk 60.154.887 vs 60.099.863 juta: naik 0,09%, kurang dari 1%"
+B-027,E12,"Total aset Bank Jateng per 31 Desember 2024 sebesar Rp94,4 triliun.",2025-03-31,SUPPORTED,1,"Total aset 94.401.426 juta = Rp94,4T"
+B-056,E03,"Per akhir 2024, total aset Bank Mandiri tercatat sekitar Rp2.427 triliun.",2024-09-30,NOT_ENOUGH_EVIDENCE,,as_of 2024-09-30: laporan FY2024 belum rilis
+T-004,E17,"Laba tahun berjalan Bukit Asam 2024 yang diatribusikan ke pemilik entitas induk adalah Rp5,1 triliun.",2025-03-31,SUPPORTED,13,"Pemilik induk 5.103.720 juta = Rp5,1T"
+B-007,E01,"Laba sebelum pajak penghasilan BCA tahun 2024 adalah Rp68,2 triliun.",2025-03-31,SUPPORTED,10,"Laba sebelum pajak 68.217.850 juta = Rp68,2T"
+T-029,E16,"Laba tahun berjalan Adaro untuk tahun penuh 2024 sebesar US$1,33 miliar.",2025-12-31,REFUTED,15,"Laba tahun berjalan US$1,556 miliar (diatribusikan ke pemilik induk US$1,380 miliar, hal 17); keduanya bukan US$1,33 miliar. Satuan ribu US$"
+T-019,E26,Laba tahun berjalan (total) Merdeka Copper Gold 2024 naik lebih dari 70% dibanding 2023.,2025-03-31,SUPPORTED,8,"Laba tahun berjalan 9.801.648 vs 5.665.022 US$: naik 73,0%"
+T-042,E29,Laba bersih Trimegah Bangun Persada semester I 2022 sebesar Rp2 triliun.,2023-12-31,NOT_ENOUGH_EVIDENCE,,"ragu: korpus E29 hanya FY2022/2023/2024, tidak ada laporan semester I 2022"
+T-035,E29,Total ekuitas Trimegah Bangun Persada per 31 Desember 2024 turun dibanding 2023.,2025-03-31,REFUTED,16,"Total ekuitas 36.454.054 vs 28.391.963 juta: naik, bukan turun"
+B-022,E04,Total aset BNI per 31 Desember 2024 sebesar Rp1.200 triliun.,2025-03-31,REFUTED,14,"Total aset BNI 1.129.805.637 juta = Rp1.129,8T, bukan Rp1.200T"
+T-014,E24,"Total aset Aneka Tambang per 31 Desember 2024 sekitar Rp44,5 triliun.",2025-03-31,SUPPORTED,11,"Total aset 44.522.645 juta = Rp44,5T (FY2024)"
+T-039,E24,"Total aset Aneka Tambang per 31 Desember 2025 sebesar Rp44,5 triliun.",2026-03-31,REFUTED,15,"Total aset 31 Des 2025 adalah 52.530.405 juta = Rp52,5T; Rp44,5T adalah akhir 2024"
+T-041,E28,Laba bersih Merdeka Battery Materials kuartal I 2023 sebesar US$20 juta.,2023-09-30,NOT_ENOUGH_EVIDENCE,,ragu: E28 yang ada hanya FY2023; laporan kuartal I 2023 belum diupload
+T-007,E24,Laba Aneka Tambang 2025 yang diatribusikan ke induk naik lebih dari 90% dibanding 2024.,2026-03-31,SUPPORTED,19,"Pemilik induk 7.208.834 vs 3.647.210 juta: naik 97,6%, lebih dari 90% (pembanding 2024 sama dengan FY2024 hal 15)"
+B-015,E02,Beban penyisihan kerugian penurunan nilai aset keuangan BRI pada 2024 naik lebih dari 40% dibanding 2023.,2025-03-31,SUPPORTED,19,"Beban penyisihan 41.757.637 vs 29.523.426 juta: naik 41,4%, lebih dari 40%"
+B-051,E01,"Laba bersih BCA tahun 2023 sebesar Rp54,8 triliun.",2024-03-31,REFUTED,11,"FY2023 BCA: laba diatribusikan ke pemilik induk 48.639.122 juta (laba bersih total 48.658.095, hal 10), bukan Rp54,8T. Rp54,8T adalah angka 2024"
+B-040,E05,Laba bersih Bank Syariah Indonesia untuk periode sembilan bulan 2026 sebesar Rp6 triliun.,2026-11-24,NOT_ENOUGH_EVIDENCE,,ragu: yang ada baru BSI kuartal I dan semester I 2026; laporan sembilan bulan 2026 belum diupload
+T-032,E17,Total aset Bukit Asam per 31 Desember 2024 sebesar Rp45 triliun.,2025-03-31,REFUTED,9,"Jumlah aset 41.785.576 juta = Rp41,8T, bukan Rp45T"
+T-033,E17,Laba bruto Bukit Asam tahun 2024 naik dibanding 2023.,2025-03-31,REFUTED,12,"Laba bruto 8.202.210 vs 9.157.305 juta: turun 10,4%, bukan naik"
+T-012,E29,Laba Trimegah Bangun Persada 2024 yang diatribusikan ke induk naik lebih dari 10% dibanding 2023.,2025-03-31,SUPPORTED,18,"Pemilik induk 6.379.504 vs 5.618.997 juta: naik 13,5%, lebih dari 10%"
+B-047,E03,Total aset Bank Mandiri per 31 Desember 2024 turun dibanding 31 Desember 2023.,2025-03-31,REFUTED,18,"Total aset 2.427.223.262 vs 2.174.219.449 juta: naik 11,6%, bukan turun"
+B-035,E02,Total aset BRI per 30 September 2025 sebesar Rp2.123 triliun.,2025-12-31,SUPPORTED,5,Total aset 30 Sep 2025 2.123.446.818 juta = Rp2.123T
+B-018,E03,Total aset Bank Mandiri per 31 Desember 2024 sekitar Rp2.427 triliun.,2025-03-31,SUPPORTED,18,Total aset 2.427.223.262 juta = Rp2.427T
+T-030,E22,Laba bersih Bumi Resources untuk periode sembilan bulan 2026 sebesar US$100 juta.,2026-11-24,NOT_ENOUGH_EVIDENCE,,ragu: yang ada baru Bumi Resources kuartal I dan semester I 2026; laporan sembilan bulan 2026 belum diupload
+B-030,E01,"Laba bersih BCA pada kuartal III 2025 saja (Juli sampai September) sebesar Rp43,4 triliun.",2025-12-31,REFUTED,9,"ragu: laporan hanya memuat sembilan bulan (laba bersih 43.413.463 juta, pemilik induk 43.397.415). Rp43,4T adalah angka kumulatif Jan-Sep, bukan kuartal III saja"
+B-017,E02,Laba bersih BRI tahun 2026 sebesar Rp62 triliun.,2026-11-24,NOT_ENOUGH_EVIDENCE,,Laporan FY2026 BRI tidak ada di korpus dan belum rilis pada as_of
+T-022,E25,Laba tahun berjalan Vale Indonesia 2024 turun lebih dari 75% dibanding 2023.,2025-03-31,SUPPORTED,12,"Laba tahun berjalan 57.761 vs 274.334 ribu US$: turun 78,9%, lebih dari 75%"
+B-005,E01,Beban umum dan administrasi BCA tahun 2024 turun dibanding 2023.,2025-03-31,SUPPORTED,10,"Beban umum dan administrasi 16.874.142 vs 17.305.639 juta: turun 2,5%"
+T-026,E24,"Total aset Aneka Tambang per 30 September 2025 sebesar Rp48,1 triliun.",2025-12-31,SUPPORTED,4,"Jumlah aset 30 Sep 2025 48.074.747 juta = Rp48,1T"
+T-047,E17,"Laba tahun berjalan Bukit Asam 2024 yang diatribusikan ke induk tercatat sekitar Rp5,1 triliun.",2024-06-30,NOT_ENOUGH_EVIDENCE,,as_of 2024-06-30: laporan FY2024 belum rilis
+T-044,E26,Laba tahun berjalan Merdeka Copper Gold 2024 sebesar Rp150 miliar.,2025-03-31,NOT_ENOUGH_EVIDENCE,,"Laporan US$ (laba 9,8 juta US$), klaim Rp, tanpa kurs"
+B-042,E01,Beban pajak penghasilan BCA tahun 2024 turun dibanding 2023.,2025-03-31,REFUTED,10,"Beban pajak 13.366.576 vs 11.521.662 juta: naik 16%, bukan turun"
+B-025,E05,Total aset Bank Syariah Indonesia per 31 Desember 2024 naik lebih dari 15% dibanding akhir 2023.,2025-03-31,SUPPORTED,13,"Total aset 408.613.432 vs 353.624.124 juta: naik 15,55%, lebih dari 15%"
+T-020,E26,Merdeka Copper Gold membukukan laba yang diatribusikan ke pemilik entitas induk pada tahun 2024.,2025-03-31,REFUTED,9,"Laba diatribusikan ke pemilik induk 2024 adalah rugi US$55.762.106; laba total 9,8 juta US$ ada di non-pengendali"
+T-011,E29,Laba tahun berjalan Trimegah Bangun Persada 2024 yang diatribusikan ke pemilik entitas induk adalah Rp7.712.368 juta.,2025-03-31,REFUTED,18,Rp7.712.368 juta adalah laba tahun berjalan total (hal 17); yang diatribusikan ke pemilik induk 6.379.504 juta
+B-055,E02,"Laba bersih BRI tahun 2024 yang diatribusikan ke induk sebesar Rp60,2 triliun.",2024-06-30,NOT_ENOUGH_EVIDENCE,,as_of 2024-06-30: laporan FY2024 belum rilis
+B-043,E01,Laba sebelum pajak penghasilan BCA tahun 2024 turun dibanding 2023.,2025-03-31,REFUTED,10,"Laba sebelum pajak 68.217.850 vs 60.179.757 juta: naik 13,4%, bukan turun"
+B-036,E02,Laba bersih BRI yang diatribusikan ke induk pada sembilan bulan 2025 turun dibanding sembilan bulan 2024.,2025-12-31,SUPPORTED,10,"Pemilik induk 9M 2025 40.778.810 vs 9M 2024 45.064.753 juta: turun 9,5%"
+B-002,E01,Laba bersih BCA tahun 2024 yang diatribusikan ke pemilik entitas induk sebesar Rp54.851.274 juta.,2025-03-31,REFUTED,11,Angka 54.851.274 adalah laba bersih total; yang diatribusikan ke pemilik induk 54.836.305 juta
+T-048,E29,"Per akhir 2024, total aset Trimegah Bangun Persada tercatat sekitar Rp52,3 triliun.",2024-06-30,NOT_ENOUGH_EVIDENCE,,as_of 2024-06-30: laporan FY2024 belum rilis; korpus E29 hanya FY2022

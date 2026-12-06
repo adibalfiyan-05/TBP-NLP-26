@@ -1,0 +1,1 @@
+{"config": "b6", "tools": true, "model": "Qwen/Qwen2.5-7B-Instruct", "decoding": "greedy", "tools_allowed": ["baca_baris", "bandingkan", "cek_rilis"], "mulai": "2026-12-01 08:21:02"}
