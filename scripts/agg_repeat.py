@@ -33,6 +33,9 @@ for f in sorted(folder.glob("pred_*_s*.jsonl")):
 
 
 def ms(xs):
+    xs = [x for x in xs if x == x]  # buang nan (mis. run tanpa jawaban yakin sama sekali)
+    if not xs:
+        return (float("nan"), float("nan"))
     return (statistics.mean(xs), statistics.stdev(xs) if len(xs) > 1 else float("nan"))
 
 
@@ -44,8 +47,9 @@ for cfg in sorted(runs):
     am, asd = ms([runs[cfg][s][2] for s in seeds])
     fm, fs = ms([runs[cfg][s][3] for s in seeds])
     rows.append([cfg, len(seeds), n, f"{f1m:.3f}", f"{f1s:.3f}", f"{am:.3f}", f"{asd:.3f}", f"{fm:.3f}", f"{fs:.3f}",
-                 " / ".join(f"{runs[cfg][s][1]:.3f}" for s in seeds)])
-head = ["config", "run", "n_query", "macroF1_mean", "macroF1_sd", "akurasi_mean", "akurasi_sd", "false_conf_mean", "false_conf_sd", "macroF1_per_run"]
+                 " / ".join(f"{runs[cfg][s][1]:.3f}" for s in seeds),
+                 " / ".join("n/a" if runs[cfg][s][3] != runs[cfg][s][3] else f"{runs[cfg][s][3]:.3f}" for s in seeds)])
+head = ["config", "run", "n_query", "macroF1_mean", "macroF1_sd", "akurasi_mean", "akurasi_sd", "false_conf_mean", "false_conf_sd", "macroF1_per_run", "false_conf_per_run"]
 Path(ROOT / "reports").mkdir(exist_ok=True)
 with open(ROOT / "reports" / "repeatability.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
