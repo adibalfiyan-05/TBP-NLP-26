@@ -1,11 +1,11 @@
-__pycache__/
+﻿__pycache__/
 *.pyc
 logs/
 data/
 models/
 *.pdf
 .venv/
-runs/cache_*.jsonlreports/adapter_b5_v2/*.safetensors
+runs/cache_*.jsonl
 runs/*.bak
 
 *.safetensors
