@@ -1,0 +1,1 @@
+{"config": "b5", "mode": "adaptive", "prompt": "v1", "shots": 0, "model": "Qwen/Qwen2.5-7B-Instruct", "adapter": "/kaggle/input/datasets/mohammadadibalfiyan/adapter-b5-v2", "decoding": "sampling T=0.3 top_p=0.95 seed=3", "K": 3, "suff_thr": 0.6, "abstain_thr": 0.0, "ctx_chars": 0, "mulai": "2026-12-12 23:20:18"}

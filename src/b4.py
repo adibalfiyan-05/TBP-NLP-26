@@ -44,6 +44,22 @@ def plan(rec):
             "rilis_ok": (sudah_rilis(per, rec["as_of"]) if per else None), "istilah": sorted(set(terms))}
 
 
+def trim(text, terms, n):
+    """Ablasi A1/A7: potong teks halaman menjadi jendela n karakter di sekitar bagian terbaik (istilah metrik dan angka).
+    n <= 0 atau teks sudah lebih pendek dari n: tidak dipotong (bawaan = halaman penuh)."""
+    if n <= 0 or len(text) <= n:
+        return text
+    low = text.lower()
+    best, pos = -1.0, 0
+    for i in range(0, max(1, len(low) - WIN + STEP), STEP):
+        w = low[i:i + WIN]
+        sc = (sum(t in w for t in terms) / len(terms)) if terms and NUMRE.search(w) else 0.0
+        if sc > best:
+            best, pos = sc, i
+    start = max(0, min(pos - max(0, (n - WIN) // 2), len(text) - n))
+    return text[start:start + n]
+
+
 def page_score(text, terms):
     """Skor 0-1: jendela teks terbaik yang memuat istilah metrik dan angka bertanda ribuan/desimal."""
     if not terms:
@@ -77,6 +93,8 @@ def solve(rec, llm, a):
     pl = plan(rec)
     tr = {"plan": pl, "mode": a.mode}
     pages = rec.get("context", [])
+    if getattr(a, "ctx_chars", 0) and pages:  # A1/A7: anggaran konteks per halaman; bawaan 0 = halaman penuh
+        pages = [dict(p, text=trim(p["text"], pl["istilah"], a.ctx_chars)) for p in pages]
     if pl["rilis_ok"] is False or not pages:
         tr["keputusan"] = "NEE: periode belum rilis pada as_of" if pl["rilis_ok"] is False else "NEE: tidak ada halaman kandidat"
         return {"verdict": "NOT_ENOUGH_EVIDENCE", "parsed": {"verdict": "NOT_ENOUGH_EVIDENCE", "claims": [], "evidence": [], "as_of": rec["as_of"],
@@ -136,6 +154,7 @@ def main():
     ap.add_argument("--max-new-tokens", type=int, default=400)
     ap.add_argument("--abstain-thr", type=float, default=0.0)
     ap.add_argument("--adapter", default=None, help="folder adapter LoRA (untuk B5)")
+    ap.add_argument("--ctx-chars", type=int, default=0, help="ablasi A1/A7: potong tiap halaman ke jendela N karakter (0 = halaman penuh, bawaan)")
     a = ap.parse_args()
     a.prompt, a.shots = "v1", 0
     out = Path(a.out)
@@ -146,7 +165,7 @@ def main():
     print(f"{len(recs)} query, {len(done)} selesai, {len(todo)} dikerjakan ({a.config}, mode {a.mode}, {a.backend})")
     llm = verify.Mock() if a.backend == "mock" else verify.HF(a.model, a.max_new_tokens, a.adapter)
     out.with_suffix(".meta.json").write_text(json.dumps({"config": a.config, "mode": a.mode, "prompt": "v1", "shots": 0, "model": a.model,
-        "adapter": a.adapter, "decoding": verify.decoding_desc(), "K": K, "suff_thr": SUFF_THR, "abstain_thr": a.abstain_thr,
+        "adapter": a.adapter, "decoding": verify.decoding_desc(), "K": K, "suff_thr": SUFF_THR, "abstain_thr": a.abstain_thr, "ctx_chars": a.ctx_chars,
         "mulai": time.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False), encoding="utf-8")
     t0 = time.time()
     with out.open("a", encoding="utf-8") as f:

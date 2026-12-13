@@ -1,0 +1,1 @@
+{"config": "b0", "prompt": "zero", "shots": 0, "model": "Qwen/Qwen2.5-7B-Instruct", "max_new_tokens": 400, "decoding": "greedy", "mulai": "2026-12-12 05:23:06"}

@@ -5,4 +5,7 @@ data/
 models/
 *.pdf
 .venv/
-runs/cache_*.jsonl
+runs/cache_*.jsonlreports/adapter_b5_v2/*.safetensors
+runs/*.bak
+
+*.safetensors
