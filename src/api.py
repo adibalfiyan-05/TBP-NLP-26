@@ -86,7 +86,11 @@ def verifikasi(klaim, tanggal_acuan):
     p = out.get("parsed") or {}
     tr = out.get("trace", {})
     alasan = tr.get("keputusan") or p.get("abstain_reason") or ""
-    resp.update(verdict=out["verdict"], alasan=alasan, bukti=p.get("evidence", []), sumber=tr.get("sumber"), degradasi=degradasi,
+    try:
+        ent_nama = (STATE["names"] or {}).get(parse_entity(klaim) or "", "")
+    except Exception:
+        ent_nama = ""
+    resp.update(entitas=ent_nama, verdict=out["verdict"], alasan=alasan, bukti=p.get("evidence", []), sumber=tr.get("sumber"), degradasi=degradasi,
                 latensi_ms=round((time.time() - t0) * 1000), halaman_dibaca=len(pages))
     TRACES[rid] = {**resp, "rencana": tr.get("rencana"), "tool_log": out.get("tool_log", [])}
     LOG.parent.mkdir(exist_ok=True)
