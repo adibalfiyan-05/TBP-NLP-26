@@ -114,7 +114,7 @@ def solve(rec, llm, a):
             tr["retry_dipakai"] = True
     raw, frac, verdict, parsed = finalize(ctx, llm, rec, a, tr)
     calls = 1
-    if verdict in ("SUPPORTED", "REFUTED"):
+    if verdict in ("SUPPORTED", "REFUTED") and not getattr(a, "no_verifier", False):  # A3: --no-verifier mematikan numcheck dan repair
         v, why = periksa(rec["klaim"], parsed, " ".join(c["text"] for c in ctx))
         tr["numcheck"] = why
         tungkas = v is None and "nilai_dokumen" in why  # nilai tak terbaca -> klaim tak tertanam
@@ -152,6 +152,7 @@ def main():
     ap.add_argument("--backend", choices=["hf", "mock"], default="hf")
     ap.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
     ap.add_argument("--max-new-tokens", type=int, default=400)
+    ap.add_argument("--no-verifier", action="store_true", help="ablasi A3: matikan pemeriksa angka (numcheck dan repair); bawaan menyala")
     ap.add_argument("--abstain-thr", type=float, default=0.0)
     ap.add_argument("--adapter", default=None, help="folder adapter LoRA (untuk B5)")
     ap.add_argument("--ctx-chars", type=int, default=0, help="ablasi A1/A7: potong tiap halaman ke jendela N karakter (0 = halaman penuh, bawaan)")
