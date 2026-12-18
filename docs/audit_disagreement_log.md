@@ -23,14 +23,14 @@ Kesepakatan label antara annotator B dan benchmark, dihitung dengan `scripts/aud
 - Dasar keputusan: menurut catatan annotator B, dokumen kuartal I 2023 yang boleh dilihat pada tanggal acuan memuat angka pembanding kuartal I 2022, sehingga klaim dapat dijawab.
 - Diputuskan oleh: adib.
 
-### T-015 (belum diadjudikasi: label benchmark dipertahankan)
+### T-015 (belum diadjudikasi menjadi perubahan label: label benchmark dipertahankan)
 
-- Klaim: Laba tahun berjalan Aneka Tambang 2024 naik lebih dari 20% dibanding 2023. Tanggal acuan 2025-03-31. Split: test.
-- Label benchmark: SUPPORTED.
-- Label annotator B: REFUTED, halaman 15. Memakai laba yang diatribusikan ke pemilik entitas induk (Rp3.647.210 juta dibanding Rp3.077.646 juta, naik 18,51%), sesuai aturan default panduan (Aturan 3). Catatan annotator B menyebut bahwa total laba tahun berjalan (halaman 14: 3.852.218 dibanding 3.077.648 juta) naik 25,17%.
-- Sebab perbedaan: klaim tidak menyebut "induk" atau "total". Benchmark mengikuti total laba tahun berjalan (SUPPORTED), annotator B mengikuti aturan default pemilik entitas induk (REFUTED).
-- Status: label tidak diubah, karena T-015 adalah query test dan label test dikunci hash serta dibuka sekali. Perbedaan ini dilaporkan apa adanya. Bila label diubah menjadi REFUTED, satu query test berubah (sekitar 1,3 poin akurasi pada 78 query).
-- Diputuskan oleh: _(belum ada keputusan)_.
+- Label benchmark: SUPPORTED. Klaim dinilai terhadap total laba, yang naik 25,17%.
+- Label annotator B: REFUTED. Annotator B memakai laba yang diatribusikan ke pemilik entitas induk, yang naik 18,51%. Klaim tidak menyebut keduanya, jadi perbedaannya adalah tafsir panduan anotasi, bukan salah baca angka.
+- Keputusan: label benchmark dipertahankan (SUPPORTED). Perbedaan dicatat terbuka dan dilaporkan apa adanya.
+- Alasan: T-015 adalah query test. Label test dikunci hash (`benchmark/queries_all.sha256`) dan test dibuka satu kali. Mengubah label setelah hasil dilihat berisiko menyesuaikan label dengan keluaran sistem.
+- Dampak bila label diganti ke REFUTED (`reports/sensitivitas_t015.md`): akurasi test B2 sampai B6 turun 0,013 (satu dari 78 query), Macro-F1 turun 0,009 sampai 0,012, dan urutan konfigurasi tidak berubah. B6 menjadi 0,846 dari 0,859.
+- Diputuskan oleh: adib, 18 Desember 2026.
 
 ## Perbedaan halaman (label sama)
 
