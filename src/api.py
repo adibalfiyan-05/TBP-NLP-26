@@ -6,6 +6,8 @@
   GET  /api/trace/{id}   jejak lengkap satu permintaan (rencana, log tool, halaman yang dibaca)
   GET  /api/contoh       contoh klaim untuk demo
   GET  /api/health
+  GET  /  dan /v2        UI utama v2 (ui/index_v2.html);  GET /lama = UI versi pertama (ui/index.html)
+  GET  /api/dokumen/{nama}, /api/emiten, /api/perpustakaan, /api/riwayat, /api/ringkasan   (src/api_data.py)
   GET  /                 halaman demo minimal (ui/index.html; diganti desain UI dari tim UI/UX)
 Prasyarat: data/processed/bm25/ (python src/bm25.py build) dan data/processed/chunks.jsonl.
 Fallback: bila retrieval/tool gagal atau bukti tidak cukup, API TIDAK error: verdict NOT_ENOUGH_EVIDENCE + alasan + flag 'degradasi'.
@@ -108,7 +110,12 @@ try:
         klaim: str = Field(..., max_length=2000)
         tanggal_acuan: str = Field(default_factory=lambda: date.today().isoformat())
 
-    app = FastAPI(title="Verifikator Klaim Emiten", version="1.0")
+    app = FastAPI(title="Verifikator Klaim Emiten", version="1.1")
+    try:  # endpoint data untuk UI v2 (emiten, perpustakaan, riwayat, PDF); gagal -> API lama tetap jalan
+        import api_data                                          # noqa: E402
+        app.include_router(api_data.router)
+    except Exception as _e:
+        print("api_data tidak dimuat:", _e)
 
     @app.post("/api/verifikasi")
     def api_verifikasi(r: Req):
@@ -128,10 +135,23 @@ try:
     def api_health():
         return {"status": "ok", "indeks_dimuat": STATE["idx"] is not None, "permintaan": len(TRACES)}
 
-    @app.get("/")
-    def home():
+    @app.get("/v2")
+    def home_v2():
+        f = ROOT / "ui" / "index_v2.html"
+        return FileResponse(f) if f.exists() else {"pesan": "ui/index_v2.html belum dipasang"}
+
+    @app.get("/lama")
+    def home_lama():  # UI versi pertama, dipertahankan sebagai cadangan
         f = ROOT / "ui" / "index.html"
-        return FileResponse(f) if f.exists() else {"pesan": "UI belum dipasang; gunakan POST /api/verifikasi"}
+        return FileResponse(f) if f.exists() else {"pesan": "ui/index.html tidak ada"}
+
+    @app.get("/")
+    def home():  # UI utama = v2; jatuh ke UI lama bila v2 tidak ada
+        for nama in ("index_v2.html", "index.html"):
+            f = ROOT / "ui" / nama
+            if f.exists():
+                return FileResponse(f)
+        return {"pesan": "UI belum dipasang; gunakan POST /api/verifikasi"}
 except ImportError:  # fastapi belum terpasang: modul tetap bisa diimpor untuk uji
     app = None
 

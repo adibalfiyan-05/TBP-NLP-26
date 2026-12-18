@@ -21,7 +21,7 @@ Kesepakatan label antara annotator B dan benchmark, dihitung dengan `scripts/aud
 - Catatan annotator B: dokumen D0529 (E29_2023-Q1, perkiraan terbit 2023-06-30, tidak melewati tanggal acuan) memuat kolom pembanding 31 Maret 2022, sehingga laba kuartal I 2022 sekitar Rp1,6 triliun, bukan Rp1 triliun.
 - Keputusan: label benchmark diubah menjadi REFUTED dengan halaman 7. Perubahan tercatat di commit `739973c` pada `benchmark/queries_tambang.csv` (tampak di `git diff 6ed78e8 739973c`).
 - Dasar keputusan: menurut catatan annotator B, dokumen kuartal I 2023 yang boleh dilihat pada tanggal acuan memuat angka pembanding kuartal I 2022, sehingga klaim dapat dijawab.
-- Diputuskan oleh: _(isi oleh penulis)_.
+- Diputuskan oleh: adib.
 
 ### T-015 (belum diadjudikasi: label benchmark dipertahankan)
 
