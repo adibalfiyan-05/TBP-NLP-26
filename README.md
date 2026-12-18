@@ -50,14 +50,13 @@ Log permintaan: `logs/api.jsonl`. Halaman UI: Asisten Riset, Overview, Jelajah E
 | `src/` | Ingest, retrieval, B0 sampai B6, API (`api.py`, `api_data.py`) |
 | `ui/` | `index_v2.html` (UI utama), `index.html` (UI pertama) |
 | `scripts/` | Run, agregasi ablasi, red-team, audit |
-| `notebooks/` | Notebook Kaggle lengkap |
 | `runs/` | Output mentah per item dan manifest run |
 | `configs/` | Konfigurasi (seed, model, retrieval) |
 | `docs/` | Panduan anotasi, catatan keputusan (`adr/`), log perbedaan audit |
 | `reports/` | Laporan dan bukti (ablasi, red-team, sensitivitas, screenshot, log) |
 
 ## Menjalankan evaluasi (Kaggle, GPU T4 x2)
-Gunakan `notebooks/tbp_nlp_kaggle_lengkap.ipynb` (saklar `RUN` per tahap). Rekap tanpa GPU dari berkas `runs/`:
+Jalankan skrip di `scripts/` pada notebook Kaggle: `run_test.py`, `run_repeat.py`, `run_ablasi.py`, `run_ablasi_a3.py`. Rekap tanpa GPU dari berkas `runs/`:
 ```
 python scripts/agg_ablasi_a3_a6.py       # A3-A6 + false-refusal + akurasi per tipe -> reports/ablasi_*.md/.csv
 python scripts/run_redteam.py --pool <POOL> --isolasi  # red-team 25 kasus -> reports/redteam_results_isolasi.*
